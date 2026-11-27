@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face { font-family: Doto; font-weight: 700; src: url('../../node_modules/@fontsource/doto/files/doto-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: Doto; font-weight: 900; src: url('../../node_modules/@fontsource/doto/files/doto-latin-900-normal.woff2') format('woff2'); }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 2000px; height: 1125px; background: #050505; color: #f4f4f2; font-family: Doto, monospace; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  .grid { position: absolute; inset: 44px; display: grid; grid-template-columns: 876px 1fr 1fr; grid-template-rows: 516px 1fr; gap: 40px; }
+  .card { position: relative; overflow: hidden; border-radius: 46px; background: linear-gradient(180deg, #0c0c0c 0%, #080808 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+  h2 { font-weight: 900; font-size: 50px; letter-spacing: 0; line-height: 1.1; text-align: center; }
+  p { font-weight: 700; font-size: 30px; letter-spacing: 0; color: #8d8d8a; text-align: center; margin-top: 12px; }
+  .hud { filter: drop-shadow(0 0 10px rgba(70, 255, 125, 0.3)); }
+
+  /* Left: the words, one after another, as the glasses showed them. */
+  .left { grid-row: 1 / 3; }
+  .feed { position: absolute; left: 70px; top: 86px; display: grid; gap: 0; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0, rgba(0, 0, 0, 0.3) 200px, rgba(0, 0, 0, 0.6) 420px, #000 600px); }
+  .feed img { display: block; width: 728px; height: 195.4px; }
+  .left h2 { position: absolute; left: 0; right: 0; bottom: 62px; }
+
+  /* Top right: the display itself. */
+  .top { grid-column: 2 / 4; }
+  .top h2 { position: absolute; left: 0; right: 0; top: 58px; }
+  .stage { position: absolute; left: 164px; top: 150px; perspective: 2000px; }
+  .slab { width: 690px; height: 368px; border-radius: 36px; background: linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 55%, #0a0a0a 100%); transform: rotateX(24deg) rotateZ(-5deg); transform-origin: 50% 0; box-shadow: 0 2px 0 #2a2a2a inset, 0 -1px 0 #000 inset, 0 28px 0 -2px #090909, 0 60px 90px rgba(0, 0, 0, 0.8); position: relative; }
+  .slab img { position: absolute; left: 33px; top: 28px; width: 624px; height: 312px; image-rendering: auto; filter: drop-shadow(0 0 8px rgba(70, 255, 125, 0.4)); }
+
+  /* Bottom right: two smaller features. */
+  .small h2 { font-size: 40px; position: absolute; left: 0; right: 0; bottom: 104px; }
+  .small p { position: absolute; left: 10px; right: 10px; bottom: 54px; font-size: 20px; }
+  .hud.catch { image-rendering: pixelated; }
+  .catch { position: absolute; left: 39px; top: 54px; width: 400px; height: 172px; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
+  .chat { position: absolute; left: 44px; right: 44px; top: 50px; display: grid; gap: 14px; }
+  .bubble { justify-self: start; max-width: 380px; background: #151515; border-radius: 22px 22px 22px 6px; padding: 16px 22px; font-size: 30px; font-weight: 700; line-height: 1.25; color: #d9d9d6; }
+  .bubble b { font-weight: 900; color: #62f58c; }
+  .reply { justify-self: end; border: 2px solid #62f58c; color: #62f58c; border-radius: 22px 22px 6px 22px; padding: 12px 22px; font-size: 30px; font-weight: 900; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <section class="card left">
+      <div class="feed">
+        <img class="hud" src="word-0.png" /><img class="hud" src="word-1.png" /><img class="hud" src="word-2.png" /><img class="hud" src="word-3.png" />
+      </div>
+      <h2>Your words light up</h2>
+    </section>
+    <section class="card top">
+      <h2>Overheard for Even G2</h2>
+      <div class="stage"><div class="slab"><img src="hud-review.png" /></div></div>
+    </section>
+    <section class="card small">
+      <img class="hud catch" src="catch.png" />
+      <h2>Catch in one tap</h2>
+      <p>With the sentence you heard</p>
+    </section>
+    <section class="card small">
+      <div class="chat">
+        <div class="bubble">On se <b>retrouve</b> au <b>guichet</b> !</div>
+        <div class="reply">Oui, bien sûr !</div>
+      </div>
+      <h2>Telegram bot</h2>
+      <p>Messages on your glasses</p>
+    </section>
+  </div>
+</body>
+</html>

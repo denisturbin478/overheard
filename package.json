@@ -1,0 +1,39 @@
+{
+  "name": "overheard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Overheard: your vocabulary, caught in real speech. An Even Realities G2 app.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "pack": "npm run build && node -e \"for (const d of ['dist/models','dist/worden']) require('fs').rmSync(d,{recursive:true,force:true})\" && evenhub pack app.json dist -o overheard.ehpk",
+    "simulate": "evenhub-simulator http://localhost:5173",
+    "models": "node scripts/fetch-models.mjs",
+    "clips": "node --experimental-strip-types scripts/make-clips.mjs",
+    "build:site": "tsc --noEmit && vite build --base ./ --outDir site --emptyOutDir && node scripts/site-extras.mjs",
+    "mock:telegram": "node scripts/mock-telegram.mjs",
+    "capture": "node scripts/capture.mjs",
+    "video": "cd video && npm install && npm run build",
+    "publish:site": "npm run build:site && sh scripts/publish-site.sh"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16",
+    "@fontsource/doto": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/tektur": "^5.3.0",
+    "vosk-browser": "^0.0.8"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.2.0",
+    "@evenrealities/evenhub-simulator": "^0.9.5",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "typescript": "^5.7.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,53 @@
+{
+ "duration": 27.791,
+ "lines": [
+  {
+   "text": "Salut ! Alors, voilà le plan pour samedi.",
+   "en": "Hi! So, here's the plan for Saturday.",
+   "start": 0.5,
+   "end": 2.768
+  },
+  {
+   "text": "On se retrouve à neuf heures devant la gare, d'accord ?",
+   "en": "We meet up at nine in front of the station, okay?",
+   "start": 3.74,
+   "end": 6.563
+  },
+  {
+   "text": "Achète le billet avant, parce qu'il y a toujours la queue au guichet.",
+   "en": "Buy the ticket beforehand, there's always a line at the counter.",
+   "start": 7.22,
+   "end": 10.566
+  },
+  {
+   "text": "Le train partira du quai numéro sept.",
+   "en": "The train will leave from platform seven.",
+   "start": 11.37,
+   "end": 13.658
+  },
+  {
+   "text": "Il ne faut surtout pas manquer la correspondance.",
+   "en": "We really must not miss the connection.",
+   "start": 15,
+   "end": 17.658
+  },
+  {
+   "text": "D'ailleurs, on annonce une grève des contrôleurs.",
+   "en": "By the way, a ticket inspectors' strike has been announced.",
+   "start": 18.63,
+   "end": 21.159
+  },
+  {
+   "text": "Bon, on va se débrouiller quand même.",
+   "en": "Well, we'll manage anyway.",
+   "start": 22.31,
+   "end": 24.222
+  },
+  {
+   "text": "Ça vaut le coup, vraiment ! À samedi !",
+   "en": "It's worth it, really! See you Saturday!",
+   "start": 25.01,
+   "end": 26.941
+  }
+ ]
+}

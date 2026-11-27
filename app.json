@@ -1,0 +1,27 @@
+{
+  "package_id": "com.overheard.glasses",
+  "edition": "202601",
+  "name": "Overheard",
+  "version": "0.1.0",
+  "min_app_version": "2.2.10",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "g2-microphone",
+      "desc": "Listen to speech around you and recognize it on the phone, offline."
+    },
+    {
+      "name": "network",
+      "desc": "Download the offline speech model once; talk to your own Telegram bot.",
+      "whitelist": [
+        "https://raw.githubusercontent.com",
+        "https://api.telegram.org"
+      ]
+    }
+  ],
+  "supported_languages": [
+    "en",
+    "fr"
+  ]
+}

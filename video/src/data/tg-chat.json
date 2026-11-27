@@ -1,0 +1,66 @@
+[
+ {
+  "t": 828,
+  "from": "Alex",
+  "chat": 5,
+  "text": "la correspondance = connection",
+  "voice": null,
+  "by": "user"
+ },
+ {
+  "t": 846,
+  "by": "bot",
+  "chat": 5,
+  "html": "• <b>la correspondance</b>  connection\n\nAdded. Your glasses are listening for it.",
+  "buttons": null,
+  "edit": false
+ },
+ {
+  "t": 4216,
+  "from": "Léa",
+  "chat": 9,
+  "text": "Tu viens samedi ? On se retrouve au guichet à neuf heures !",
+  "voice": null,
+  "by": "user"
+ },
+ {
+  "t": 11756,
+  "by": "bot",
+  "chat": 9,
+  "html": "Oui, bien sûr !",
+  "buttons": null,
+  "edit": false
+ },
+ {
+  "t": 14512,
+  "from": "Léa",
+  "chat": 9,
+  "text": null,
+  "voice": "public/clips/tg-voice.wav",
+  "by": "user"
+ },
+ {
+  "t": 23062,
+  "by": "bot",
+  "chat": 5,
+  "html": "🎧 <b>Léa</b>\nle train partira du <u><b>quai</b></u> numéro sept. il ne faut surtout pas <u><b>manquer</b></u> la <b>correspondance</b>.\n\nYour words: quai, manquer, correspondance\nNew to you: surtout, sept, numéro",
+  "buttons": null,
+  "edit": false
+ },
+ {
+  "t": 26532,
+  "from": "Alex",
+  "chat": 5,
+  "text": "/recap",
+  "voice": null,
+  "by": "user"
+ },
+ {
+  "t": 26542,
+  "by": "bot",
+  "chat": 5,
+  "html": "<b>Session recap</b>  0:34\nUnderstood: about 81%\nYour words heard: 5 (se retrouver, guichet, quai, manquer, correspondance)\nReviews done in real speech: 2\nCaught: nothing new",
+  "buttons": null,
+  "edit": false
+ }
+]

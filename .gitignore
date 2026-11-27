@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.ehpk
+public/models/
+public/worden/
+*.local.json
+demo/raw/
+# Display frames copied from demo/raw by video/scripts/prepare.py
+video/public/hud*/
+
+# browser build for GitHub Pages (published to the gh-pages branch by scripts/publish-site.sh)
+site/
+# the packaged build that ships with the submission is kept
+!demo/overheard.ehpk

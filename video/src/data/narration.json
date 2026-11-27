@@ -1,0 +1,58 @@
+{
+ "n1": {
+  "text": "You saved this word three weeks ago.",
+  "duration": 1.991
+ },
+ "n2": {
+  "text": "Today, someone finally said it.",
+  "duration": 1.866
+ },
+ "n3": {
+  "text": "This is Overheard. Your vocabulary, caught in real speech.",
+  "duration": 3.493
+ },
+ "n4": {
+  "text": "Now, a live conversation. Just listen.",
+  "duration": 2.508
+ },
+ "n5": {
+  "text": "It works in English, too.",
+  "duration": 1.379
+ },
+ "n6": {
+  "text": "When the conversation ends, you get a recap. What you understood, what you reviewed, and what you caught.",
+  "duration": 5.59
+ },
+ "n7a": {
+  "text": "Speech recognition runs on your phone.",
+  "duration": 2.231
+ },
+ "n7b": {
+  "text": "No audio ever leaves it.",
+  "duration": 1.569
+ },
+ "n7c": {
+  "text": "And your words sync with Worden.",
+  "duration": 1.59
+ },
+ "n8": {
+  "text": "Overheard. Learn from the world around you.",
+  "duration": 2.294
+ },
+ "t1": {
+  "text": "Connect your own Telegram bot. No server needed.",
+  "duration": 2.915
+ },
+ "t2": {
+  "text": "A friend writes. Your words light up.",
+  "duration": 1.975
+ },
+ "t3": {
+  "text": "Answer with one tap.",
+  "duration": 1.246
+ },
+ "t4": {
+  "text": "Voice notes, too. The transcript lands in your chat.",
+  "duration": 3.091
+ }
+}

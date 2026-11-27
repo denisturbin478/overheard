@@ -24,7 +24,7 @@ export const Outro: React.FC = () => {
           <div style={{ position: 'absolute', left: 20, top: 0, whiteSpace: 'pre', ...dot(SIZE, 900), lineHeight: '250px', color: C.green, textShadow: '0 0 30px rgba(60,250,68,0.6)' }}>Overheard</div>
         </Reveal>
         <Type text="Learn from the world around you." at={f(1.6)} cps={30} cursorColor={C.ink} style={{ ...line, top: 492, ...dot(62, 900), color: C.ink, textShadow: GLOW.ink }} />
-        <Type text="French and English · offline speech · Worden · Telegram bot" at={f(2.9)} cps={60} cursorColor={C.inkDim} style={{ ...line, top: 632, ...dot(40, 900), color: 'rgba(242,242,236,0.72)' }} />
+        <Type text="French and English · offline speech · Telegram bot" at={f(2.9)} cps={60} cursorColor={C.inkDim} style={{ ...line, top: 632, ...dot(40, 900), color: 'rgba(242,242,236,0.72)' }} />
         <Type text="github.com/denisturbin478/overheard" at={f(3.7)} cps={60} style={{ ...line, top: 742, ...dot(46, 900), color: C.green, textShadow: GLOW.green }} />
         <Type text="Heads Up · Even Realities Hackathon 2026" at={f(4.3)} cps={60} cursorColor={C.inkDim} style={{ ...line, top: 836, ...dot(38, 900), color: 'rgba(242,242,236,0.72)' }} />
       </AbsoluteFill>

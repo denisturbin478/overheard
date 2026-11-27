@@ -2,7 +2,7 @@ import { OsEventTypeList, waitForEvenAppBridge, type EvenAppBridge, type EvenHub
 import { escapeHtml, highlightForTelegram } from './app/highlight'
 import { Session, joinTokens, type CaughtWord, type PopEvent } from './app/session'
 import { Store } from './app/store'
-import { caughtToWorden, parseWordenExport } from './app/worden'
+import { caughtToExport, parseWordList } from './app/wordlist'
 import { demoEn } from './data/demo-en'
 import { demoFr } from './data/demo-fr'
 import type { DemoPack } from './data/types'
@@ -151,7 +151,7 @@ function view(): PhoneView {
     notebook: {
       ...counts,
       total: session.index.size,
-      name: settings.vocabSource === 'mine' && myWords[settings.lang].length ? 'My Worden words' : PACKS[settings.lang].collection,
+      name: settings.vocabSource === 'mine' && myWords[settings.lang].length ? 'My words' : PACKS[settings.lang].collection,
     },
     mineCount: myWords[settings.lang].length,
     lastPopWord,
@@ -795,16 +795,16 @@ function handleGesture(gesture: Gesture) {
 
 // ---------- boot ----------
 
-async function loadMyWorden() {
-  // Words exported from the learner's Worden notebook, kept next to the app
-  // (public/worden/<lang>.json, git-ignored) or imported on the phone.
+async function loadMyWords() {
+  // The learner's own word list, kept next to the app
+  // (public/words/<lang>.json, git-ignored) or imported on the phone.
   const stored = await store.get<Record<Lang, VocabEntry[]>>('mywords', { fr: [], en: [] })
   myWords = { fr: stored.fr ?? [], en: stored.en ?? [] }
   for (const lang of ['fr', 'en'] as Lang[]) {
     if (myWords[lang].length) continue
     try {
-      const res = await fetch(new URL(`worden/${lang}.json`, document.baseURI))
-      if (res.ok) myWords[lang] = parseWordenExport(await res.text(), lang)
+      const res = await fetch(new URL(`words/${lang}.json`, document.baseURI))
+      if (res.ok) myWords[lang] = parseWordList(await res.text(), lang)
     } catch {
       // Not present: demo words only.
     }
@@ -835,18 +835,18 @@ async function boot() {
     catchWord: () => void catchWord(),
     saveCandidate: i => void saveCandidate(i),
     dismissCatch: () => void dismissCatch(),
-    copyForWorden: async () => {
-      const payload = JSON.stringify(caughtToWorden(caught, settings.lang), null, 2)
+    copyCaught: async () => {
+      const payload = JSON.stringify(caughtToExport(caught, settings.lang), null, 2)
       try {
         await navigator.clipboard.writeText(payload)
-        return 'Copied. Paste it to Claude with the Worden connector, or into Worden.'
+        return 'Copied as JSON.'
       } catch {
         console.log(payload)
         return payload
       }
     },
     downloadCaught: () => {
-      const blob = new Blob([JSON.stringify(caughtToWorden(caught, settings.lang), null, 2)], { type: 'application/json' })
+      const blob = new Blob([JSON.stringify(caughtToExport(caught, settings.lang), null, 2)], { type: 'application/json' })
       const a = document.createElement('a')
       a.href = URL.createObjectURL(blob)
       a.download = `overheard-caught-${settings.lang}.json`
@@ -858,9 +858,9 @@ async function boot() {
       store.set('caught', caught)
       render()
     },
-    importWorden: json => {
+    importWords: json => {
       try {
-        const words = parseWordenExport(json, settings.lang)
+        const words = parseWordList(json, settings.lang)
         if (!words.length) return 'No words found for this language.'
         myWords[settings.lang] = words
         store.set('mywords', myWords, { bridge: false })
@@ -894,7 +894,7 @@ async function boot() {
   }
   settings = { ...settings, ...(await store.get<Partial<Settings>>('settings', {})) }
   caught = await store.get<CaughtWord[]>('caught', [])
-  await loadMyWorden()
+  await loadMyWords()
   extraWords = { fr: [], en: [], ...(await store.get<Partial<Record<Lang, VocabEntry[]>>>('extrawords', {})) }
   // URL overrides, handy for demos: ?lang=en&mode=captions&demo=1
   const q = new URLSearchParams(location.search)

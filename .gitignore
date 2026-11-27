@@ -2,7 +2,7 @@ node_modules/
 dist/
 *.ehpk
 public/models/
-public/worden/
+public/words/
 *.local.json
 demo/raw/
 # Display frames copied from demo/raw by video/scripts/prepare.py

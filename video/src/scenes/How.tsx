@@ -10,7 +10,7 @@ const h = T.how
 const ITEMS = [
   { at: h.n7a - h.start - 0.15, text: 'Speech recognition\nruns on your phone.' },
   { at: h.n7b - h.start - 0.15, text: 'No audio\never leaves it.' },
-  { at: h.n7c - h.start - 0.15, text: 'Your words sync\nwith Worden.' },
+  { at: h.n7c - h.start - 0.15, text: 'Your words stay\non your phone.' },
 ]
 const PHONE_W = 440
 const PHONE_H = 952

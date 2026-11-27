@@ -36,7 +36,7 @@ Why this one: the rules say "build your core integration on the apps listed in y
 
 **The problem.** People who learn a language save hundreds of words, then meet them where they cannot stop to look anything up: in a chat with a friend who writes in that language, in a voice note, in a conversation across the table. The moment passes and the word is not learned.
 
-**Who it is for.** Language learners who wear G2 and practise with real people: a tutor or a language partner on Telegram, colleagues at work, anyone they talk to while travelling. It works with the words they already saved (Worden notebooks today).
+**Who it is for.** Language learners who wear G2 and practise with real people: a tutor or a language partner on Telegram, colleagues at work, anyone they talk to while travelling. They build their word list right in the chat: one line to the bot adds a word.
 
 **How it works.** You connect your own Telegram bot (a token from BotFather, kept on the phone; there is no server). From then on:
 
@@ -56,7 +56,7 @@ Only people you allow can reach your glasses: your own chat is linked with a one
 * **Read and write.** Reading: a word, its meaning, a meter of how much you follow. Writing: one tap catches a word together with its meaning and the real sentence; one tap sends a ready Telegram reply. Smart defaults instead of dictation: the newest uncommon word comes first, replies are chosen by whether the message was a question.
 * **Technical execution.** Works end to end in the official simulator through the real microphone path: speech recognition in the WebView (Vosk compiled to WebAssembly, no API key, no audio leaves the phone), a vocabulary index that matches real forms ("pull it off", "got back to me", French conjugations and elisions), a display scheduler, a Telegram bot that runs inside the page. 17 unit tests, a scripted capture of every demo scene, a mock Bot API for end-to-end runs. The Telegram client was also run from a browser against the real servers.
 * **UX for display and voice.** Everything on the 576 x 288 display is drawn by the app in one dot-matrix face: no status labels, no frames; state is shown by what moves. The app times its own image sends and, on a slow link, moves captions to the fast system text and trims animations by itself.
-* **Business potential and safety.** Language learning has a large paying audience and a clear path: sync with vocabulary apps (Worden first). Careful with data: audio never leaves the phone, the bot token stays on the phone, strangers need your explicit Allow, and nothing the app receives from outside is ever written to the page as markup.
+* **Business potential and safety.** Language learning has a large paying audience and a clear path: sync with the vocabulary apps people already use. Careful with data: audio never leaves the phone, the bot token stays on the phone, strangers need your explicit Allow, and nothing the app receives from outside is ever written to the page as markup.
 
 ## Feature requests (optional field: what the APIs we used were missing)
 

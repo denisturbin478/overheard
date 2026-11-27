@@ -58,10 +58,10 @@ export interface PhoneActions {
   catchWord(): void
   saveCandidate(index: number): void
   dismissCatch(): void
-  copyForWorden(): Promise<string>
+  copyCaught(): Promise<string>
   downloadCaught(): void
   clearCaught(): void
-  importWorden(json: string): string
+  importWords(json: string): string
   recap(): void
 }
 
@@ -126,7 +126,7 @@ export function mountPhone(root: HTMLElement, actions: PhoneActions) {
 
     <div class="card">
       <h2><span>Caught</span><span class="row">
-        <button class="btn small" id="btn-copy">Copy for Worden</button>
+        <button class="btn small" id="btn-copy">Copy</button>
         <button class="btn small" id="btn-download">JSON</button>
         <button class="btn small" id="btn-clear">Clear</button>
       </span></h2>
@@ -159,11 +159,11 @@ export function mountPhone(root: HTMLElement, actions: PhoneActions) {
     </div>
 
     <div class="card">
-      <h2><span>Notebook</span><div class="seg" id="seg-src"><button data-v="demo">Demo words</button><button data-v="mine">My Worden words</button></div></h2>
+      <h2><span>Notebook</span><div class="seg" id="seg-src"><button data-v="demo">Demo words</button><button data-v="mine">My words</button></div></h2>
       <p class="muted" id="notebook"></p>
       <details>
-        <summary class="muted">Import a Worden export (JSON)</summary>
-        <p class="muted">Paste the words list from Worden: an array of {word, meaning, example, due}. They stay on this phone.</p>
+        <summary class="muted">Import a word list (JSON)</summary>
+        <p class="muted">Paste a list of words: an array of {word, meaning, example, due}. They stay on this phone.</p>
         <textarea id="import-text" placeholder='[{"word": "le quai", "meaning": "platform", "due": true}]'></textarea>
         <div class="row"><input type="file" id="import-file" accept="application/json,.json" /><button class="btn small" id="btn-import">Import</button></div>
         <p class="muted" id="import-note"></p>
@@ -200,7 +200,7 @@ export function mountPhone(root: HTMLElement, actions: PhoneActions) {
     if (i !== undefined) actions.saveCandidate(Number(i))
   })
   $('btn-copy').onclick = async () => {
-    $('copy-note').textContent = await actions.copyForWorden()
+    $('copy-note').textContent = await actions.copyCaught()
   }
   $('btn-download').onclick = () => actions.downloadCaught()
   $('btn-clear').onclick = () => actions.clearCaught()
@@ -212,7 +212,7 @@ export function mountPhone(root: HTMLElement, actions: PhoneActions) {
   $('btn-import').onclick = async () => {
     const file = $<HTMLInputElement>('import-file').files?.[0]
     const text = file ? await file.text() : $<HTMLTextAreaElement>('import-text').value
-    $('import-note').textContent = actions.importWorden(text)
+    $('import-note').textContent = actions.importWords(text)
   }
 
   let lastLiveKey = ''
@@ -340,7 +340,7 @@ export function mountPhone(root: HTMLElement, actions: PhoneActions) {
         .reverse()
         .map(
           c => `<div class="item"><div class="t"><b>${esc(c.lemma)}</b> <span class="m">${esc(c.meaning ?? 'meaning added on sync')}</span>
-          <div class="s">“${esc(c.sentence)}”</div></div><span class="tag">→ Worden</span></div>`,
+          <div class="s">“${esc(c.sentence)}”</div></div><span class="tag">${v.telegram.status === 'online' ? '→ Telegram' : 'saved'}</span></div>`,
         )
         .join('') || '<span class="muted">Tap the temple when you hear a word you do not know.</span>'
 
@@ -362,7 +362,7 @@ export function mountPhone(root: HTMLElement, actions: PhoneActions) {
 
     const nb = v.notebook
     $('notebook').textContent = `${nb.name}: ${nb.total} words · ${nb.due} due today · ${nb.learning} learning · ${nb.known} known${
-      v.vocabSource === 'demo' && v.mineCount ? ` · ${v.mineCount} of your Worden words available` : ''
+      v.vocabSource === 'demo' && v.mineCount ? ` · ${v.mineCount} of your own words available` : ''
     }`
   }
 }

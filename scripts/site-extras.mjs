@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, rmSync, writeFileSync } from 'node:fs'
 
 const out = 'site'
 // Speech models are fetched from their public host at run time; personal word lists never leave the machine.
-for (const dir of ['models', 'worden']) rmSync(`${out}/${dir}`, { recursive: true, force: true })
+for (const dir of ['models', 'words']) rmSync(`${out}/${dir}`, { recursive: true, force: true })
 // Serve files as they are (no Jekyll pass).
 writeFileSync(`${out}/.nojekyll`, '')
 for (const [from, to] of [

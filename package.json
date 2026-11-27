@@ -10,7 +10,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "pack": "npm run build && node -e \"for (const d of ['dist/models','dist/worden']) require('fs').rmSync(d,{recursive:true,force:true})\" && evenhub pack app.json dist -o overheard.ehpk",
+    "pack": "npm run build && node -e \"for (const d of ['dist/models','dist/words']) require('fs').rmSync(d,{recursive:true,force:true})\" && evenhub pack app.json dist -o overheard.ehpk",
     "simulate": "evenhub-simulator http://localhost:5173",
     "models": "node scripts/fetch-models.mjs",
     "clips": "node --experimental-strip-types scripts/make-clips.mjs",

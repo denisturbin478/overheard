@@ -15,7 +15,7 @@ LINES = {
     "n6": "When the conversation ends, you get a recap. What you understood, what you reviewed, and what you caught.",
     "n7a": "Speech recognition runs on your phone.",
     "n7b": "No audio ever leaves it.",
-    "n7c": "And your words sync with Worden.",
+    "n7c": "And your words stay on your phone, too.",
     "n8": "Overheard. Learn from the world around you.",
     "t1": "Connect your own Telegram bot. No server needed.",
     "t2": "A friend writes. Your words light up.",

@@ -4,7 +4,7 @@
 
 ![Overheard](docs/cover.png)
 
-You have saved hundreds of words in your notebook. Then you stand on a platform in Lyon, and someone says one of them. Overheard makes that moment count: the word lights up on your G2 with its meaning, and the encounter counts as a review. Missed a word? Tap the temple. Overheard catches it, together with the sentence you just heard, and sends it to your Worden inbox.
+You have saved hundreds of words in your notebook. Then you stand on a platform in Lyon, and someone says one of them. Overheard makes that moment count: the word lights up on your G2 with its meaning, and the encounter counts as a review. Missed a word? Tap the temple. Overheard catches it, together with the sentence you just heard, and saves it to your notebook: it stays on your phone and lands in your Telegram chat.
 
 ![The G2 display while a friend talks](docs/hud.gif)
 
@@ -33,7 +33,7 @@ You have saved hundreds of words in your notebook. Then you stand on a platform 
 | --- | --- |
 | ![Review](docs/glasses-pop.png) | ![English](docs/glasses-en.png) |
 
-The phone page mirrors everything, in the same dot-matrix type: the live transcript with highlighted words, the same square voice picture, the words heard, the words caught with their sentences, and an export for Worden.
+The phone page mirrors everything, in the same dot-matrix type: the live transcript with highlighted words, the same square voice picture, the words heard, and the words caught with their sentences.
 
 <img src="docs/phone.png" width="300" alt="Phone companion page" />
 
@@ -119,7 +119,7 @@ So the app times its own sends (it logs `[overheard:link]` with the figure). Whe
 * **Calm by design.** Each occurrence lights up once, a word lights up again only after 45 seconds, everyday words stay quiet unless they are due, and the queue never falls behind the conversation.
 * **Catching the right word.** People tap right after the word that lost them, so the newest words come first. Function words, very common words, words already saved and words the recognizer was unsure about are skipped.
 * **Written messages too.** A Telegram message is highlighted in its original spelling and punctuation, and counts towards the same meter and reviews as speech.
-* **Worden in, Worden out.** Words come in from a Worden export (word, meaning, due today, known). Caught words go out in the shape of Worden's `add_words`, with the heard sentence as the example.
+* **Where your words live.** The notebook is a word list kept on the phone, next to the app. You fill it from Telegram (send `word = meaning` to your bot; `/words` shows what the glasses are listening for) or by pasting a list on the phone page. A word you catch on the glasses is added to it with the sentence you heard, and, when your bot is connected, arrives in your chat with a Remove button. Nothing is stored on a server, because there is none.
 
 ## Run it
 
@@ -134,13 +134,13 @@ npm run dev             # serves the app on http://localhost:5173
 npx evenhub-simulator http://localhost:5173     # official simulator
 ```
 
-In the simulator, press **Play demo** on the phone page, or speak French or English into your computer microphone. Useful URL options: `?lang=en`, `?mode=focus`, `?demo=1` (plays the demo clip on start), `?vocab=mine` (your Worden words), `?captions=system` (captions in the glasses' own font), `?linkdelay=300` (a slow link, as on real glasses), `?reset=1`.
+In the simulator, press **Play demo** on the phone page, or speak French or English into your computer microphone. Useful URL options: `?lang=en`, `?mode=focus`, `?demo=1` (plays the demo clip on start), `?vocab=mine` (your own word list), `?captions=system` (captions in the glasses' own font), `?linkdelay=300` (a slow link, as on real glasses), `?reset=1`.
 
 In a plain browser (`http://localhost:5173`) the app notices there is no Even App around it and draws the glasses display on the page, takes the device microphone, and offers Tap / Swipe / Double tap buttons. `npm run build:site` builds that version into `site/`, together with the demo video and the cover; `npm run publish:site` pushes it as the root of the `gh-pages` branch, which is what GitHub Pages serves.
 
 On real glasses: `npx evenhub qr --url http://<your-ip>:5173` and scan the code in the Even App (developer mode). To build a package: `npm run pack` (creates `overheard.ehpk`).
 
-Your own words: export them from Worden as JSON (`[{"word", "meaning", "example", "due", "known"}]`) and either paste them in the phone page (Notebook, Import) or put them in `public/worden/fr.json` and `public/worden/en.json` (git-ignored).
+Your own words: write them as JSON (`[{"word", "meaning", "example", "due", "known"}]`) and either paste them in the phone page (Notebook, Import) or put them in `public/words/fr.json` and `public/words/en.json` (git-ignored).
 
 Tests: `npm test`.
 
@@ -159,7 +159,7 @@ Everything in the video and the screenshots comes out of the running app.
 ```
 src/vocab/     tokenizer, French and English inflections, vocabulary index, catch picker
 src/speech/    Vosk engine, voice spectrum, WAV clip streaming, transcript replay fallback
-src/app/       session (what lights up, coverage, recap), storage, Worden import and export
+src/app/       session (what lights up, coverage, recap), storage, word list import and export
 src/glasses/   the HUD: tile renderer, animations, link scheduler
 src/telegram/  Bot API client, the bot (linking, partners, words, replies), voice note decoding
 src/phone/     companion page in the Even App WebView
@@ -186,9 +186,9 @@ video/         demo video project
 ## What's next
 
 * The companion page as a Telegram Mini App, opened from the bot's menu button.
-* Live two-way sync with Worden (read due words in the morning, push encounters back as reviews).
+* Sync with the vocabulary apps people already use (read the words due in the morning, push encounters back as reviews).
 * Speaker awareness: the SDK marks audio frames as self or other speech; light up only what others say.
-* Spanish, German and Italian (Worden already supports them; Vosk has models).
+* Spanish, German and Italian (Vosk has models for them).
 * Optional AI drafting for caught words without a dictionary entry (meaning, gender, a cleaner example).
 
 ## License

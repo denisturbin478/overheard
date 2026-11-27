@@ -131,10 +131,10 @@ describe('caption pages', () => {
   })
 })
 
-describe('Worden import', () => {
+describe('word list import', () => {
   it('keeps only known states and plain strings', async () => {
-    const { parseWordenExport } = await import('../src/app/worden')
-    const words = parseWordenExport(
+    const { parseWordList } = await import('../src/app/wordlist')
+    const words = parseWordList(
       JSON.stringify([
         { word: 'le quai', meaning: 'platform', status: 'due' },
         { word: 'bref', meaning: 42, status: '" onmouseover="alert(1)', known: true },

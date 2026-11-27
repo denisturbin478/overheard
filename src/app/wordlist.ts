@@ -2,12 +2,12 @@ import type { Lang, VocabEntry, WordStatus } from '../vocab/types'
 import type { CaughtWord } from './session'
 
 /**
- * Worden is the learner's vocabulary notebook. Words come in as an export
- * (the shape Worden's list_words returns) and caught words go back out in the
- * shape of Worden's add_words, ready to be added to the inbox in one go.
+ * The learner's notebook is a plain word list kept on the phone. Words come in
+ * from the Telegram chat ("word = meaning") or as a pasted JSON list, and the
+ * words caught on the glasses can be copied out as JSON.
  */
 
-interface WordenWord {
+interface ListedWord {
   word: string
   meaning?: string
   example?: string
@@ -18,11 +18,11 @@ interface WordenWord {
   language?: Lang
 }
 
-export function parseWordenExport(json: string, lang: Lang): VocabEntry[] {
+export function parseWordList(json: string, lang: Lang): VocabEntry[] {
   const data = JSON.parse(json) as unknown
-  const list: WordenWord[] = Array.isArray(data)
-    ? (data as WordenWord[])
-    : ((data as { words?: WordenWord[] }).words ?? [])
+  const list: ListedWord[] = Array.isArray(data)
+    ? (data as ListedWord[])
+    : ((data as { words?: ListedWord[] }).words ?? [])
   const out: VocabEntry[] = []
   list.forEach((w, i) => {
     if (!w || typeof w.word !== 'string' || !w.word.trim()) return
@@ -43,14 +43,13 @@ export function parseWordenExport(json: string, lang: Lang): VocabEntry[] {
 
 export const CAUGHT_COLLECTION = 'Overheard'
 
-/** Caught words as a Worden add_words request (at most 20 words per call). */
-export function caughtToWorden(words: CaughtWord[], lang: Lang) {
+/** Caught words as a JSON list, with the sentence each was heard in as its example. */
+export function caughtToExport(words: CaughtWord[], lang: Lang) {
   return {
     collection: CAUGHT_COLLECTION,
     language: lang,
     words: words
       .filter(w => w.lang === lang)
-      .slice(0, 20)
       .map(w => ({
         word: w.lemma,
         meaning: w.meaning || '(add meaning)',
